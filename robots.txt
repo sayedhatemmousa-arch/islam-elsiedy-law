@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sayedhatemmousa-arch.github.io/islam-elsiedy-law/sitemap.xml
