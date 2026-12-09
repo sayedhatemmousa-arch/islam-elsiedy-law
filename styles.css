@@ -50,11 +50,15 @@ p{margin:0 0 1em}
   border-bottom:1px solid rgba(201,162,74,.18);
 }
 .bar{display:flex;align-items:center;gap:14px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;margin-inline-end:auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;margin-inline-end:auto;min-width:0}
 .brand:hover{text-decoration:none}
 .brand svg{width:34px;height:34px;flex:0 0 auto;color:var(--gold)}
-.brand b{display:block;font-family:"Amiri",serif;font-size:1.08rem;font-weight:700;letter-spacing:.01em}
+.brand b{display:block;font-family:"Amiri",serif;font-size:1.08rem;font-weight:700;letter-spacing:.01em;white-space:nowrap}
 .brand span{display:block;font-size:.68rem;color:var(--muted);line-height:1.4}
+@media (max-width:559px){
+  .brand b{font-size:1rem}
+  .brand span span{display:none}
+}
 .nav-toggle{
   display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
@@ -65,14 +69,14 @@ p{margin:0 0 1em}
 .site-nav a{display:block;padding:.75em 0;color:var(--text);border-bottom:1px solid rgba(255,255,255,.06)}
 .site-nav a[aria-current="page"]{color:var(--gold)}
 .site-nav.is-open{display:block;padding-bottom:1em}
-.header-cta{display:none}
+.site-header .header-cta{display:none}
 
 @media (min-width:820px){
   .nav-toggle{display:none}
   .site-nav{display:flex;align-items:center;gap:26px}
   .site-nav a{display:inline-block;padding:.4em 0;border:0;font-size:.95rem}
   .site-nav a:hover{color:var(--gold);text-decoration:none}
-  .header-cta{display:inline-flex}
+  .site-header .header-cta{display:inline-flex}
 }
 
 /* ---------- buttons ---------- */
@@ -116,8 +120,6 @@ p{margin:0 0 1em}
 }
 @media (min-width:860px){
   .hero-grid{grid-template-columns:1.05fr .95fr}
-  .hero-copy{order:2}
-  .hero-media{order:1}
 }
 
 /* ---------- chips ---------- */
@@ -151,7 +153,10 @@ p{margin:0 0 1em}
 @media (min-width:860px){.split{grid-template-columns:1fr 1fr}}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .photos img{width:100%;border-radius:var(--radius);border:1px solid var(--line);aspect-ratio:1/1;object-fit:cover}
-.photos img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+.photos img:first-child{grid-row:auto;aspect-ratio:1/1}
+@media (min-width:860px){
+  .photos img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+}
 
 /* ---------- quote ---------- */
 .quote{
